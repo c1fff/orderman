@@ -1,0 +1,10 @@
+# Database Configuration
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/restaurant_db
+DATABASE_URL_asyncpg=postgresql+asyncpg://postgres:your_password@localhost:5432/restaurant_db
+
+# Security
+SECRET_KEY=your-secret-key-minimum-32-characters-long
+JWT_ALGORITHM=HS256
+
+# Application
+DEBUG=True
