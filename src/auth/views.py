@@ -3,10 +3,7 @@ from src.auth.dependencies import security, config, require_admin, get_current_u
 from src.auth.services import register_kellner, login_kellner, delete_kellner
 from src.auth.schemas import KellnerCreate, KellnerLogin, KellnerDelete
 from src.db.session import SessionDep
-from src.db.base import router as auth_router
-
-
-router = APIRouter()
+router = APIRouter(tags=["Auth"])
 
 
 @router.get("/get_me")

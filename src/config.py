@@ -1,4 +1,6 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     DB_HOST: str
@@ -7,14 +9,13 @@ class Settings(BaseSettings):
     DB_PASS: str
     DB_NAME: str
     SECRET_KEY: str
-    ALGORITHM: str
-
+    ALGORITHM: str = Field(default="HS256", validation_alias="JWT_ALGORITHM")
 
     @property
     def DATABASE_URL_asyncpg(self):
         return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASS}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 settings = Settings()

@@ -19,44 +19,73 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.python-version
 
-# Virtual Environment
+# Virtual environment
 venv/
 ENV/
-env/
-.venv
+.venv/
+env.bak/
 
-# Environment variables
+# Environment and secrets
 .env
+.env.*
+!.env.example
 .env.local
+.env.*.local
 
-# IDE
+# IDE / Editor
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Database
 *.db
 *.sqlite
 *.sqlite3
+*.sql
 
-# Logs
+# Logs and temp
 *.log
 logs/
-
-# OS
-.DS_Store
-Thumbs.db
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
 
 # Testing
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 .tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
 
-# MyPy
+# Type checking / linting
 .mypy_cache/
 .dmypy.json
 dmypy.json
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Distribution / packaging
+*.manifest
+*.spec

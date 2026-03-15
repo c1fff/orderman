@@ -12,7 +12,7 @@ from src.orders.services import (
 from src.orders.schemas import OrderCreate, OrderItemCreate, OrderResponse, OrderItemResponse
 from src.auth.dependencies import require_oberkellner, get_current_user
 
-router = APIRouter()
+router = APIRouter(tags=["Orders"])
 
 @router.post("/create_order", response_model=OrderResponse, dependencies=[Depends(get_current_user)])
 async def create_order(data: OrderCreate, session: SessionDep):

@@ -3,7 +3,7 @@ from src.menu.services import get_menu_service, get_menu_category_service
 from src.menu.schemas import  MenuItem
 from src.db.session import SessionDep
 from src.auth.dependencies import security, config, require_admin, get_current_user
-router = APIRouter()
+router = APIRouter(tags=["Menu"])
 
 
 @router.get("/get_menu")
